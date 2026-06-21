@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controle de gastos</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <main class="container">
+        <section class="topo">
+            <h1>Meu Financeiro</h1>
+            <p>Finanças pessoais</p>
+        </section>
+
+        <section class="cards"></section>
+        <section class="cards">
+            <!-- saldo, entradas e gastos -->
+        </section>
+
+        <div class="card destaque">
+            <section class="grafico-box">
+                <h2>Gráfico Financeiro</h2>
+                <canvas id="graficoLinhas"></canvas>
+            </section>
+            <span>Saldo atual</span>
+            <h2 id="saldo">R$ 0,00</h2>
+        </div>
+
+        <div class="card">
+            <span>Entradas</span>
+            <h2 id="entradas">R$ 0,00</h2>
+        </div>
+
+        <div class="card">
+            <span>Gastos</span>
+            <h2 id="gastos">R$ 0,00</h2>
+        </div>
+
+        <div class="painel-grid">
+
+
+            <!-- seus campos -->
+            </section>
+
+            <section class="formulario">
+                <h2>Limite de Gastos</h2>
+
+                <input type="number" id="limite" placeholder="Defina seu limite">
+
+                <button onclick="salvarLimite()">
+                    Salvar Limite
+                </button>
+
+                <button onclick="resetarTudo()" class="btn-reset">
+                    Resetar Tudo
+                </button>
+
+                <h3 id="statusLimite"></h3>
+            </section>
+            <section class="formulario">
+                <h2>Adicionar Movimentação</h2>
+
+
+
+                <input type="text" id="descricao" placeholder="Descrição" />
+                <input type="number" id="valor" placeholder="Valor" />
+
+                <select id="tipo">
+                    <option value="entrada">Entrada</option>
+                    <option value="gasto">Gasto</option>
+                </select>
+
+                <select id="categoria">
+                    <option value="Salário">Salário</option>
+                    <option value="Alimentação">Alimentação</option>
+                    <option value="Transporte">Transporte</option>
+                    <option value="Lazer">Lazer</option>
+                    <option value="Contas">Contas</option>
+                    <option value="Outros">Outros</option>
+                </select>
+
+                <input type="date" id="data" />
+
+                <button onclick="adicionarMovimentacao()">Adicionar</button>
+            </section>
+
+            <section class="lista">
+                <button onclick="mostrarAbaMovimentacoes()" class="btn-aba">
+                    Movimentações
+                </button>
+
+                <div id="abaMovimentacoes" class="aba-escondida">
+                    <h2>Minhas Movimentações</h2>
+                    <ul id="listaMovimentacoes"></ul>
+                </div>
+            </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
